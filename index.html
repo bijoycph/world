@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#140b1f">
+<title>GTA VI Progress Tracker</title>
+<meta name="description" content="Track your GTA VI story missions, side jobs, collectibles and vehicles. Your progress is saved in your own browser.">
+<style>
+  :root {
+    --bg: #140b1f;
+    --bg-2: #1d1230;
+    --card: #221639;
+    --card-2: #2b1d47;
+    --line: #3a2a5c;
+    --text: #f6f0ff;
+    --muted: #b8a9d4;
+    --accent: #ff4fa3;      /* sunset pink */
+    --accent-2: #ffb347;    /* sunset orange */
+    --done: #3ddc97;
+    --danger: #ff6b6b;
+    --focus: #7cc7ff;
+    --bar-bg: #120a1d;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fbf6ff;
+      --bg-2: #f3ecfb;
+      --card: #ffffff;
+      --card-2: #f7f1fd;
+      --line: #e2d6f1;
+      --text: #1d1230;
+      --muted: #645685;
+      --accent: #d6267a;
+      --accent-2: #e07b00;
+      --done: #12935c;
+      --danger: #c62f2f;
+      --focus: #1f6fd1;
+      --bar-bg: #eee4f8;
+      --shadow: 0 4px 18px rgba(60,20,90,.08);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(1200px 500px at 50% -200px, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* ---------- Header ---------- */
+  header.top { padding: 20px 0 12px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 {
+    margin: 0; font-size: clamp(1.4rem, 5vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+
+  .answers-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 20px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none;
+    box-shadow: var(--shadow); white-space: nowrap;
+  }
+  .answers-btn:hover { filter: brightness(1.07); }
+  .answers-btn:active { transform: translateY(1px); }
+  .answers-btn svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 480px) { .answers-btn { width: 100%; } }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    margin: 12px 0 0; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 60%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 14%, var(--card));
+    font-size: .92rem;
+  }
+  .banner strong { display: block; margin-bottom: 2px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Overall ---------- */
+  .overall {
+    margin-top: 16px; padding: 16px; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .overall-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .overall-head h2 { margin: 0; font-size: 1.05rem; }
+  .big-pct { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .count { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+
+  .bar { height: 12px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; margin-top: 8px; border: 1px solid var(--line); }
+  .bar.big { height: 18px; }
+  .bar > span {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: inherit; transition: width .35s ease;
+  }
+  .bar.complete > span { background: var(--done); }
+
+  .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  @media (min-width: 620px) { .mini-grid { grid-template-columns: repeat(4, 1fr); } }
+  .mini {
+    display: block; padding: 10px; border-radius: 10px; background: var(--card-2);
+    border: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 44px;
+  }
+  .mini .mini-name { font-size: .82rem; color: var(--muted); }
+  .mini .mini-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mini .bar { height: 6px; margin-top: 6px; }
+
+  /* ---------- Sections ---------- */
+  section.track {
+    margin-top: 18px; padding: 16px; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    scroll-margin-top: 12px;
+  }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .sec-head h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+  .sec-head .emoji { font-size: 1.2rem; }
+  .sec-pct { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  form.add { display: flex; gap: 8px; margin-top: 14px; }
+  form.add input {
+    flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font-size: 16px;
+  }
+  button {
+    font: inherit; cursor: pointer; border-radius: 10px; min-height: 46px; padding: 0 16px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  button.primary:hover { filter: brightness(1.08); }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  ul.items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  li.item {
+    padding: 10px 12px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line);
+  }
+  li.item.done { border-color: color-mix(in srgb, var(--done) 55%, var(--line)); }
+  .item-row { display: flex; align-items: center; gap: 10px; }
+
+  .check { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; margin: -6px 0 -6px -6px; }
+  .check input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .check .box {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--muted);
+    display: grid; place-items: center; transition: background .15s, border-color .15s;
+  }
+  .check .box svg { width: 16px; height: 16px; opacity: 0; color: #fff; }
+  .check input:checked + .box { background: var(--done); border-color: var(--done); }
+  .check input:checked + .box svg { opacity: 1; }
+  .check input:focus-visible + .box { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .item-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li.item.done .item-text { text-decoration: line-through; color: var(--muted); }
+
+  .del {
+    flex: none; width: 44px; min-height: 44px; padding: 0; border: none; background: transparent;
+    color: var(--muted); display: grid; place-items: center; margin-right: -6px;
+  }
+  .del:hover { color: var(--danger); }
+  .del svg { width: 18px; height: 18px; }
+
+  .note {
+    display: block; width: 100%; margin-top: 6px; padding: 8px 10px; min-height: 40px;
+    border-radius: 8px; border: 1px dashed var(--line); background: transparent;
+    color: var(--text); font-size: 16px;
+  }
+  .note::placeholder { color: var(--muted); opacity: .8; }
+  .note:focus { border-style: solid; background: var(--card); }
+
+  .empty { margin: 14px 0 0; color: var(--muted); font-size: .92rem; text-align: center; padding: 10px; border: 1px dashed var(--line); border-radius: 12px; }
+
+  footer { margin-top: 28px; color: var(--muted); font-size: .8rem; text-align: center; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 10; width: calc(100% - 32px); max-width: 440px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 10px 10px 16px; border-radius: 12px;
+    background: var(--text); color: var(--bg); box-shadow: var(--shadow); font-size: .95rem;
+  }
+  .toast button { background: transparent; color: var(--bg); border-color: currentColor; min-height: 40px; font-weight: 700; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar > span { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1><span class="grad">GTA VI</span> Progress Tracker</h1>
+        <p class="sub">Add what you want to track, tick it off, and jot a note.</p>
+      </div>
+      <!--
+        ===== YOUR ANSWERS PAGE LINK =====
+        Replace PASTE_ANSWERS_URL_HERE below with your answers page address,
+        e.g. https://yoursite.com/answers
+      -->
+      <a id="answersBtn" class="answers-btn" href="PASTE_ANSWERS_URL_HERE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        See the answers
+      </a>
+    </div>
+
+    <div id="storageBanner" class="banner" role="status" hidden>
+      <strong>Your browser is blocking saving.</strong>
+      The tracker still works, but your progress will be lost when you close or reload this page.
+      Private/incognito mode or strict cookie settings often cause this.
+    </div>
+
+    <div class="overall" aria-labelledby="overallTitle">
+      <div class="overall-head">
+        <h2 id="overallTitle">Overall progress</h2>
+        <span class="big-pct" id="overallPct">0%</span>
+      </div>
+      <div class="bar big" id="overallBar" role="progressbar" aria-labelledby="overallTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <div class="count" id="overallCount" style="margin-top:6px">0 of 0 done</div>
+      <nav class="mini-grid" id="miniGrid" aria-label="Jump to section"></nav>
+    </div>
+  </header>
+
+  <main id="sections"></main>
+
+  <footer>
+    Unofficial fan-made tracker. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.<br>
+    Your list is stored only in this browser on this device.
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastBtn">Undo</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "gta6-tracker-v1";
+  var PLACEHOLDER = "PASTE_ANSWERS_URL_HERE";
+
+  var SECTIONS = [
+    { id: "story",        name: "Story Missions", emoji: "🎬", placeholder: "Add a story mission…" },
+    { id: "side",         name: "Side Jobs",      emoji: "💼", placeholder: "Add a side job…" },
+    { id: "collectibles", name: "Collectibles",   emoji: "💎", placeholder: "Add a collectible…" },
+    { id: "vehicles",     name: "Vehicles",       emoji: "🏎️", placeholder: "Add a vehicle…" }
+  ];
+
+  /* ---------- Storage (safe even when blocked) ---------- */
+  var storage = null;
+  try {
+    var s = window.localStorage;
+    var testKey = "__gta6_test__";
+    s.setItem(testKey, "1");
+    s.removeItem(testKey);
+    storage = s;
+  } catch (e) {
+    storage = null;
+  }
+
+  function showStorageWarning() {
+    document.getElementById("storageBanner").hidden = false;
+  }
+
+  function emptyState() {
+    var st = { sections: {} };
+    SECTIONS.forEach(function (sec) { st.sections[sec.id] = []; });
+    return st;
+  }
+
+  function sanitizeItem(it) {
+    if (!it || typeof it !== "object") return null;
+    var text = typeof it.text === "string" ? it.text.slice(0, 120) : "";
+    if (!text.trim()) return null;
+    return {
+      id: typeof it.id === "string" && it.id ? it.id : newId(),
+      text: text,
+      done: it.done === true,
+      note: typeof it.note === "string" ? it.note.slice(0, 200) : ""
+    };
+  }
+
+  function load() {
+    var st = emptyState();
+    if (!storage) return st;
+    try {
+      var raw = storage.getItem(STORAGE_KEY);
+      if (!raw) return st;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.sections) return st;
+      SECTIONS.forEach(function (sec) {
+        var list = data.sections[sec.id];
+        if (Array.isArray(list)) {
+          st.sections[sec.id] = list.map(sanitizeItem).filter(Boolean);
+        }
+      });
+    } catch (e) { /* corrupt or unreadable data: start fresh */ }
+    return st;
+  }
+
+  function save() {
+    if (!storage) return;
+    try {
+      storage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Quota exceeded or storage revoked mid-session: keep working in memory.
+      storage = null;
+      showStorageWarning();
+    }
+  }
+
+  var saveTimer = null;
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 300);
+  }
+
+  function newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  var state = load();
+  if (!storage) showStorageWarning();
+
+  /* ---------- Answers button ---------- */
+  var answersBtn = document.getElementById("answersBtn");
+  if (answersBtn.getAttribute("href") === PLACEHOLDER) {
+    answersBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      showToast("The answers link hasn't been set up yet.", null);
+    });
+  }
+
+  /* ---------- Helpers ---------- */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function icon(paths) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "3");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    paths.forEach(function (d) {
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "className") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function pct(done, total) { return total ? Math.round((done / total) * 100) : 0; }
+  function setBar(barEl, p) {
+    barEl.firstElementChild.style.width = p + "%";
+    barEl.setAttribute("aria-valuenow", String(p));
+    barEl.classList.toggle("complete", p === 100);
+  }
+
+  /* ---------- Build static section shells ---------- */
+  var sectionsRoot = document.getElementById("sections");
+  var miniGrid = document.getElementById("miniGrid");
+  var refs = {};
+
+  SECTIONS.forEach(function (sec) {
+    var titleId = "title-" + sec.id;
+
+    var pctEl = el("span", { className: "sec-pct", text: "0%" });
+    var bar = el("div", { className: "bar", role: "progressbar", "aria-labelledby": titleId, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, [el("span")]);
+    var count = el("div", { className: "count", style: "margin-top:6px", text: "0 of 0 done" });
+
+    var input = el("input", { type: "text", maxlength: "120", placeholder: sec.placeholder, "aria-label": sec.placeholder.replace("…", ""), autocomplete: "off", enterkeyhint: "done" });
+    var form = el("form", { className: "add" }, [input, el("button", { type: "submit", className: "primary", text: "Add" })]);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      state.sections[sec.id].push({ id: newId(), text: text.slice(0, 120), done: false, note: "" });
+      input.value = "";
+      save();
+      renderSection(sec.id);
+      renderOverall();
+      input.focus();
+    });
+
+    var list = el("ul", { className: "items" });
+    var empty = el("p", { className: "empty", text: "Nothing here yet — add your first one above." });
+
+    var section = el("section", { className: "track", id: sec.id, "aria-labelledby": titleId }, [
+      el("div", { className: "sec-head" }, [
+        el("h2", { id: titleId }, [el("span", { className: "emoji", "aria-hidden": "true", text: sec.emoji }), document.createTextNode(sec.name)]),
+        pctEl
+      ]),
+      bar, count, form, empty, list
+    ]);
+    sectionsRoot.appendChild(section);
+
+    var miniPct = el("div", { className: "mini-pct", text: "0%" });
+    var miniBar = el("div", { className: "bar", "aria-hidden": "true" }, [el("span")]);
+    var mini = el("a", { className: "mini", href: "#" + sec.id }, [
+      el("div", { className: "mini-name", text: sec.emoji + " " + sec.name }), miniPct, miniBar
+    ]);
+    miniGrid.appendChild(mini);
+
+    refs[sec.id] = { pctEl: pctEl, bar: bar, count: count, list: list, empty: empty, miniPct: miniPct, miniBar: miniBar };
+  });
+
+  /* ---------- Rendering ---------- */
+  function renderItem(secId, item) {
+    var cb = el("input", { type: "checkbox", "aria-label": "Mark “" + item.text + "” as done" });
+    cb.checked = item.done;
+    var check = el("label", { className: "check" }, [cb, el("span", { className: "box" }, [icon(["M5 12.5l4.5 4.5L19 7.5"])])]);
+
+    var li = el("li", { className: "item" + (item.done ? " done" : "") });
+
+    cb.addEventListener("change", function () {
+      item.done = cb.checked;
+      li.classList.toggle("done", item.done);
+      save();
+      renderStats(secId);
+      renderOverall();
+    });
+
+    var del = el("button", { type: "button", className: "del", "aria-label": "Delete “" + item.text + "”" }, [icon(["M6 6l12 12", "M18 6L6 18"])]);
+    del.addEventListener("click", function () { removeItem(secId, item.id); });
+
+    var note = el("input", { type: "text", className: "note", maxlength: "200", placeholder: "Add a note…", "aria-label": "Note for “" + item.text + "”" });
+    note.value = item.note;
+    note.addEventListener("input", function () { item.note = note.value; saveSoon(); });
+    note.addEventListener("change", function () { item.note = note.value; save(); });
+
+    li.appendChild(el("div", { className: "item-row" }, [check, el("span", { className: "item-text", text: item.text }), del]));
+    li.appendChild(note);
+    return li;
+  }
+
+  function renderStats(secId) {
+    var items = state.sections[secId];
+    var done = items.filter(function (i) { return i.done; }).length;
+    var p = pct(done, items.length);
+    var r = refs[secId];
+    r.pctEl.textContent = p + "%";
+    r.count.textContent = done + " of " + items.length + " done";
+    setBar(r.bar, p);
+    r.miniPct.textContent = p + "%";
+    setBar(r.miniBar, p);
+    r.empty.hidden = items.length > 0;
+  }
+
+  function renderSection(secId) {
+    var r = refs[secId];
+    r.list.textContent = "";
+    state.sections[secId].forEach(function (item) { r.list.appendChild(renderItem(secId, item)); });
+    renderStats(secId);
+  }
+
+  function renderOverall() {
+    var done = 0, total = 0;
+    SECTIONS.forEach(function (sec) {
+      state.sections[sec.id].forEach(function (i) { total++; if (i.done) done++; });
+    });
+    var p = pct(done, total);
+    document.getElementById("overallPct").textContent = p + "%";
+    document.getElementById("overallCount").textContent = done + " of " + total + " done";
+    setBar(document.getElementById("overallBar"), p);
+  }
+
+  /* ---------- Delete with undo ---------- */
+  var lastDeleted = null;
+  function removeItem(secId, itemId) {
+    var list = state.sections[secId];
+    var idx = list.findIndex(function (i) { return i.id === itemId; });
+    if (idx < 0) return;
+    var removed = list.splice(idx, 1)[0];
+    lastDeleted = { secId: secId, idx: idx, item: removed };
+    save();
+    renderSection(secId);
+    renderOverall();
+    showToast("Deleted “" + removed.text + "”", function () {
+      if (!lastDeleted) return;
+      var arr = state.sections[lastDeleted.secId];
+      arr.splice(Math.min(lastDeleted.idx, arr.length), 0, lastDeleted.item);
+      var sid = lastDeleted.secId;
+      lastDeleted = null;
+      save();
+      renderSection(sid);
+      renderOverall();
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastMsg = document.getElementById("toastMsg");
+  var toastBtn = document.getElementById("toastBtn");
+  var toastTimer = null, toastAction = null;
+  toastBtn.addEventListener("click", function () {
+    var fn = toastAction;
+    hideToast();
+    if (fn) fn();
+  });
+  function showToast(msg, action) {
+    toastMsg.textContent = msg;
+    toastAction = action;
+    toastBtn.textContent = action ? "Undo" : "OK";
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+  function hideToast() {
+    toast.hidden = true;
+    toastAction = null;
+    clearTimeout(toastTimer);
+  }
+
+  /* ---------- Keep tabs in sync if the page is open twice ---------- */
+  window.addEventListener("storage", function (e) {
+    if (e.key !== STORAGE_KEY || !storage) return;
+    if (document.activeElement && document.activeElement.classList.contains("note")) return;
+    state = load();
+    SECTIONS.forEach(function (sec) { renderSection(sec.id); });
+    renderOverall();
+  });
+
+  // Flush a pending note save if the visitor leaves the page.
+  window.addEventListener("pagehide", function () { clearTimeout(saveTimer); save(); });
+
+  /* ---------- Initial render ---------- */
+  SECTIONS.forEach(function (sec) { renderSection(sec.id); });
+  renderOverall();
+})();
+</script>
+</body>
+</html>
