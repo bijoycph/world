@@ -62,7 +62,7 @@ Loudness: about -14 LUFS integrated, true peak about -1.9 dBFS (measured with ff
 | Caption font: Baloo Da 2 ExtraBold | Google Fonts | SIL Open Font License 1.1, allowed by the series rule since 2026-12-09 |
 | Voices | none | none used |
 
-**Font note.** The series rule now allows SIL OFL 1.1 fonts (changed 2026-12-09), so the caption font is cleared. The font files are not stored in this repository; copy them from the Lemo-Opuscar film folders (`films/arpa-birthday/fonts/bn.css` and its `.woff2` files) to rebuild.
+**Font note.** The series rule now allows SIL OFL 1.1 fonts (changed 2026-12-09), so the caption font is cleared. The font files are not stored in this repository; copy them from the Google Fonts ("Baloo Da 2", weight 800) to rebuild.
 
 **Sample licence note.** The CC0 status of the piano, strings, harp and glockenspiel comes from the licence table inside the Lemo-Opuscar sampler. I have not opened the upstream Versilian licence pages to confirm it myself. For the guitar, the CC0 text file is in the downloaded folder.
 
