@@ -1,6 +1,4 @@
-// ep01.js — Daily Love Story, Episode 1: "The Same Sunset". Vertical 1080x1920, soft watercolour storybook.
-// The Boy and the Girl are fictional and have no names. Every frame is a pure function of t.
-window.DUR = 78;
+// common.js: Postal Doves shared cast and helpers (the Boy, the Girl, the Postal Dove, places, captions). Classic script after engine.js.
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 let PAPER_IMG = null, OFF = null;
 
@@ -115,7 +113,7 @@ function person(c, who, x, y, k, pose = {}, seed = 1, p = 1) {
     if (!boy && !sit) { L.push(mk(qcurve(X(0), Y(shY + 10), X(-2), Y(-55), 4, 10), 88 * k, top, { prof: 'trunk', a: .85 })); }
     else { L.push(mk(qcurve(X(0), Y(hipY + (boy ? 50 : 10)), X(0), Y(shY), 3, 10), (boy ? 80 : 70) * k, top, { prof: 'even', a: .88 })); L.push(mk(qcurve(X(-22), Y(hipY + 40), X(-16), Y(shY + 10), 2, 8), 24 * k, topSh, { prof: 'even', nb: 0, a: .5 })); }
     if (!boy) L.push(mk(qcurve(X(-30), Y(shY + 14), X(40 - (pose.wind || 0) * 30), Y(hipY + 24), -18, 8), 24 * k, P.dupatta, { prof: 'brush', nb: 3, a: .82 }));
-    for (const [key, s] of [['armF', -1], ['armN', 1]]) {
+    for (const [key, s] of [['armF', -1], ['armN', 1]]) { if (pose[key] === 'none') continue;
       const A = pose[key] || [95 - s * 6 + w * 20 * s, 120], a = A[0] * D, sx = X(s * 26), sy = Y(shY + 14);
       const ex = sx + Math.cos(a) * A[1] * .55 * k * dir, ey = sy + Math.sin(a) * A[1] * .55 * k, a2 = (A[2] ?? A[0]) * D, hx = ex + Math.cos(a2) * A[1] * .5 * k * dir, hy2 = ey + Math.sin(a2) * A[1] * .5 * k;
       L.push(mk(qcurve(sx, sy, ex, ey, 2, 6), 22 * k, top, { prof: 'even', nb: 0, a: .9 }));
@@ -180,168 +178,40 @@ function cap(c, lines, a, y = 330, size = 96) {
 }
 const fadeIO = (u, a, b, f = .45) => ss(seg(u, a, a + f)) * (1 - ss(seg(u, b - f, b)));
 
-// ---------- scenes ----------
-// 1. HOOK: a harbour town at the end of a cold blue evening; the last light is gone; one office window glows.
-function sHook(c, u) {
-  const z = 1 + .32 * ei(seg(u, 1.4, 5)), fx = 610, fy = 900;
-  c.save(); c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy);
-  nightSky(c, 0, 1250, .55 * (1 - seg(u, 0, 4)));
-  const sy = 1180 + 120 * eo(seg(u, 0, 2.2)); c.save(); c.beginPath(); c.rect(0, 0, W, 1160); c.clip(); sun(c, 820, sy, 70, 1 - seg(u, .8, 2.6)); c.restore();
-  stars(c, 0, 700, seg(u, 1.5, 4), u, 30);
-  harbour(c, 1240, 1920, 1, u, .55 + .35 * seg(u, 0, 4), .2 + .5 * seg(u, .5, 4), { i: 4, on: u > .6 });
-  snow(c, u, 50, .6);
+// ---------- THE POSTAL DOVE: fixed series design, the same in every episode ----------
+// side view, flat simple shapes: white round body, one raised wing with a grey tip, fan tail, black dot eye, orange beak.
+// x,y = body centre; s = size (body length ~ 2.2*s); flap = phase in radians; dir 1 flies right; item: 'letter' | 'photo' | 'parcel' | 'flower' | null
+function dove(c, x, y, s, flap = 0, dir = 1, item = null, perched = false) {
+  c.save(); c.translate(x, y); c.scale(dir, 1); c.lineJoin = 'round'; c.lineCap = 'round';
+  const edge = 'rgba(90,98,120,.75)', lw = Math.max(1.5, s * .07), wingA = perched ? .25 : Math.sin(flap) * .9;
+  const wing = (back) => { c.save(); c.translate(-s * .1, -s * .25); c.rotate(-wingA - (back ? .35 : 0)); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-s * .2, -s * 1.25, -s * 1.15, -s * 1.05); c.quadraticCurveTo(-s * .85, -s * .45, -s * .55, 0); c.closePath();
+    c.fillStyle = back ? '#DCE1EA' : '#FFFFFF'; c.fill(); c.strokeStyle = edge; c.lineWidth = lw; c.stroke();
+    c.beginPath(); c.moveTo(-s * .78, -s * .98); c.quadraticCurveTo(-s * 1.0, -s * 1.08, -s * 1.15, -s * 1.05); c.quadraticCurveTo(-s * 1.02, -s * .82, -s * .9, -s * .7); c.closePath(); c.fillStyle = '#9AA3B5'; c.fill(); c.restore(); };
+  if (!perched) wing(true);
+  c.beginPath(); c.moveTo(-s * .95, -s * .05); c.lineTo(-s * 1.55, -s * .3); c.lineTo(-s * 1.6, s * .15); c.closePath(); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = edge; c.lineWidth = lw; c.stroke();   // tail
+  c.beginPath(); c.ellipse(-s * .1, 0, s * .95, s * .5, -.12, 0, 7); c.fillStyle = '#FFFFFF'; c.fill(); c.stroke();                                   // body
+  c.beginPath(); c.arc(s * .78, -s * .32, s * .36, 0, 7); c.fill(); c.stroke();                                                                            // head
+  c.beginPath(); c.moveTo(s * 1.08, -s * .34); c.lineTo(s * 1.34, -s * .26); c.lineTo(s * 1.08, -s * .18); c.closePath(); c.fillStyle = '#F08A3C'; c.fill();     // beak
+  c.beginPath(); c.arc(s * .86, -s * .4, s * .065, 0, 7); c.fillStyle = '#1B1616'; c.fill();                                                                // eye
+  if (perched) { c.strokeStyle = '#F08A3C'; c.lineWidth = lw * 1.3; c.beginPath(); c.moveTo(-s * .1, s * .45); c.lineTo(-s * .1, s * .75); c.moveTo(s * .15, s * .45); c.lineTo(s * .15, s * .75); c.stroke(); }
+  wing(false);
+  const bx = s * 1.3, by = -s * .2;
+  if (item === 'letter') { c.fillStyle = '#F7F1E3'; c.fillRect(bx - s * .1, by - s * .05, s * .7, s * .45); c.strokeStyle = edge; c.lineWidth = lw * .7; c.strokeRect(bx - s * .1, by - s * .05, s * .7, s * .45); c.beginPath(); c.moveTo(bx - s * .1, by - s * .05); c.lineTo(bx + s * .25, by + s * .2); c.lineTo(bx + s * .6, by - s * .05); c.stroke(); }
+  if (item === 'photo') { c.fillStyle = '#FFFFFF'; c.fillRect(bx - s * .05, by - s * .05, s * .62, s * .5); c.fillStyle = '#F2A46A'; c.fillRect(bx, by, s * .52, s * .4); c.fillStyle = '#FFE7A8'; c.beginPath(); c.arc(bx + s * .3, by + s * .24, s * .08, 0, 7); c.fill(); }
+  if (item === 'parcel') { c.strokeStyle = '#8A6A4A'; c.lineWidth = lw; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + s * .2, by + s * .5); c.stroke(); c.save(); c.translate(bx + s * .2, by + s * .85); c.scale(dir, 1); sunTin(c, 0, 0, s * .45, 0); c.restore(); }
+  if (item === 'flower') { c.strokeStyle = '#4F8A44'; c.lineWidth = lw; c.beginPath(); c.moveTo(bx - s * .05, by + s * .05); c.lineTo(bx + s * .45, by - s * .15); c.stroke(); c.fillStyle = '#E86A7A'; c.beginPath(); c.arc(bx + s * .5, by - s * .18, s * .14, 0, 7); c.fill(); }
   c.restore();
-  cap(c, ['He missed', 'the sunset.'], fadeIO(u, .15, 5.2, .35), 330);
-}
-// 2. Working late: the clock spins, the window goes from orange to night; he looks up too late.
-function sOffice(c, u) {
-  const d = ss(seg(u, .2, 6.2));
-  vgrad(c, 0, 0, W, H, [[0, '#4A4552'], [1, '#2E2A35']], 1);
-  c.save(); c.beginPath(); c.rect(90, 240, 900, 680); c.clip();
-  nightSky(c, 240, 920, 1 - d); stars(c, 240, 700, seg(u, 4, 7), u, 25, 8);
-  c.save(); c.translate(90, 240); c.scale(.83, .83); harbour(c, 640, 900, .55, u, .3 + d * .6, d * .8, null); c.restore();
-  c.restore();
-  c.strokeStyle = rgba('#E8DCC0', .95); c.lineWidth = 22; c.strokeRect(90, 240, 900, 680); c.lineWidth = 14; c.beginPath(); c.moveTo(540, 240); c.lineTo(540, 920); c.moveTo(90, 580); c.lineTo(990, 580); c.stroke();
-  // wall clock
-  const cx = 860, cy = 1080; c.fillStyle = rgba('#F1E9DA', .95); c.beginPath(); c.arc(cx, cy, 72, 0, 7); c.fill(); c.strokeStyle = rgba(INK, .85); c.lineWidth = 7; c.stroke();
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + Math.cos(a) * 58, cy + Math.sin(a) * 58); c.lineTo(cx + Math.cos(a) * 66, cy + Math.sin(a) * 66); c.stroke(); }
-  const mins = 0 + 100 * eio(seg(u, .2, 6.2)), ma = (mins / 60) * Math.PI * 2 - Math.PI / 2, ha = ((5 + mins / 60) / 12) * Math.PI * 2 - Math.PI / 2;
-  c.lineWidth = 8; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ha) * 36, cy + Math.sin(ha) * 36); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ma) * 54, cy + Math.sin(ma) * 54); c.stroke();
-  // lamp light
-  glowAt(c, 760, 1330, 520, '255,200,120', .55);
-  const look = ss(seg(u, 6.4, 7.2)), slump = ss(seg(u, 8, 9));
-  const typing = u < 6.4 ? Math.sin(u * 18) * 6 : 0;
-  person(c, 'boy', 380, 1640, 1.6, look > .5 ? { dir: -1, sit: 1, up: .9, smile: 0, armN: [70, 120, 30], armF: [80, 120, 40], slump } : { dir: 1, sit: 1, smile: .4, armN: [40 + typing, 120, 8], armF: [46 - typing, 120, 12] }, 21);
-  // desk, laptop, lamp, mug
-  wash(c, rectW(0, 1380, W, 60), '#6B4A34', .98, 31); wash(c, rectW(0, 1440, W, 480), '#4A3427', .95, 32);
-  wash(c, [[600, 1380], [800, 1380], [830, 1250], [640, 1250]], '#9AA3B5', .95, 33); glowAt(c, 720, 1310, 120, '190,215,255', .5 * (1 - look));
-  c.strokeStyle = rgba('#2B2520', .9); c.lineWidth = 10; c.beginPath(); c.moveTo(900, 1380); c.lineTo(930, 1230); c.lineTo(860, 1170); c.stroke();
-  wash(c, [[810, 1190], [900, 1130], [930, 1180], [850, 1230]], '#2F6E6A', .95, 34);
-  wash(c, rectW(180, 1320, 60, 62), '#E8DCC0', .95, 35); for (let i = 0; i < 2; i++) { const yy = 1300 - ((u * 30 + i * 40) % 80); c.strokeStyle = rgba('#F1E9DA', .35); c.lineWidth = 4; c.beginPath(); c.moveTo(200 + i * 18, yy); c.quadraticCurveTo(210 + i * 18 + Math.sin(u * 3 + i) * 10, yy - 20, 200 + i * 18, yy - 40); c.stroke(); }
-  for (let i = 0; i < 4; i++) wash(c, rectW(300 + i * 4, 1368 - i * 10, 180, 12), '#F1E9DA', .9, 36 + i);
-  cap(c, ['Working late', 'again.'], fadeIO(u, .5, 5.8), 1660);
-}
-// 3. The harbour walk in the snow; he stops and finds the first star.
-function sWalk(c, u, opts = {}) {
-  nightSky(c, 0, 1000, 0); stars(c, 0, 900, .9, u, 45, 5);
-  harbour(c, 1000, 1380, .7, u, .95, .8, null);
-  wash(c, rectW(0, 1380, W, 540), '#3E4760', .96, 51); wash(c, rectW(0, 1380, W, 30), '#59647E', .9, 52);
-  c.strokeStyle = rgba('#1E2233', .9); c.lineWidth = 8; c.beginPath(); c.moveTo(0, 1300); c.lineTo(W, 1300); c.stroke(); for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(i * 96 + 20, 1300); c.lineTo(i * 96 + 20, 1384); c.stroke(); }
-  lampPost(c, 140, 1760, 640); lampPost(c, 880, 1760, 640);
-  const st = opts.starA ?? ss(seg(u, 6.2, 7.6)); star(c, 760, 420, 16 + 4 * Math.sin(u * 3), st);
-  if (opts.noBoy) return;
-  const walkP = ss(seg(u, 0, 6)), bx = lerp(-60, 500, walkP), stop = u > 6;
-  const res = person(c, 'boy', bx, 1760, 1.05, { dir: 1, walk: stop ? null : u * 6, up: stop ? ss(seg(u, 6, 6.8)) : 0, smile: stop ? ss(seg(u, 7.2, 8)) : .2, wind: 1, t: u, armN: [80, 120, 70], armF: [100, 120, 110] }, 23);
-  for (let i = 0; i < 3; i++) { const ph = (u + i * .5) % 1.6, a = (1 - ph / 1.6) * .5; if (ph < 1.6) { glowAt(c, bx + 40 + ph * 40, 1760 - 360 * 1.05 + 20 - ph * 30, 20 + ph * 20, '235,240,250', a); } }
-  snow(c, u, 110, .85, 3);
-  return res;
-}
-// 4. Far away: green tea hills at sunset. She takes a photo of the sun and sends it.
-function sGirl(c, u) {
-  warmSky(c, 0, 1150, 0); sun(c, 720, 900 + u * 6, 110);
-  for (let i = 0; i < 3; i++) { const bx = 200 + i * 70 + u * 22, by = 520 + i * 30 + Math.sin(u * 3 + i) * 6; c.strokeStyle = rgba('#5A3A3A', .7); c.lineWidth = 4; c.beginPath(); c.moveTo(bx - 14, by - 6); c.quadraticCurveTo(bx - 6, by - 12, bx, by); c.quadraticCurveTo(bx + 6, by - 12, bx + 14, by - 6); c.stroke(); }
-  teaHills(c, 1100, u);
-  glowAt(c, 720, 1000, 700, '255,190,120', .35);
-  const raise = ss(seg(u, 1.2, 2.6)) * (1 - ss(seg(u, 5, 5.8))), look = ss(seg(u, 5, 5.8));
-  const armN = [lerp(85, -38, raise) + look * 20, 120, lerp(95, -58, raise) - look * 30];
-  const res = person(c, 'girl', 360, 1640, 1.2, { dir: 1, armN, armF: [96, 120, 100], up: raise * .7, smile: .6 + look * .4, blush: look, wind: 1 }, 41);
-  const [hx, hy] = res.armN, rot = lerp(0, -.25, raise);
-  phone(c, hx + 6, hy - 22, 46, 84, rot, (cc, x, y, w, h) => { if (u > 4.2) sunsetPhoto(cc, x, y, w, h, 1); else { cc.fillStyle = '#F2A46A'; cc.fillRect(x, y, w, h); } });
-  if (u > 4.1 && u < 4.5) { c.fillStyle = rgba('#FFFFFF', (1 - (u - 4.1) / .4) * .7); c.fillRect(0, 0, W, H); }
-  if (u > 6.2) { const f = ss(seg(u, 6.2, 9.2)); spark(c, lerp(hx, 140, f), lerp(hy - 40, -60, f) - Math.sin(f * Math.PI) * 200, 22, 'warm', 1 - seg(u, 8.9, 9.3)); }
-  cap(c, ['She caught it', 'for him.'], fadeIO(u, 6.4, 10.6), 330);
-}
-// 5. Close-up: the spark lands, his phone buzzes, the sunset lights his face.
-function sPhone(c, u) {
-  vgrad(c, 0, 0, W, H, [[0, '#101A33'], [1, '#26395F']], 1);
-  for (let i = 0; i < 14; i++) { const x = hash(i * 2.2) * W, y = 300 + hash(i * 5.1) * 1300, r = 40 + hash(i) * 90; glowAt(c, x, y, r, i % 3 ? '255,200,120' : '170,200,255', .35); }
-  const scr = ss(seg(u, 2.6, 3.4)), warmth = scr * (.6 + .4 * ss(seg(u, 3.4, 6)));
-  const buzz = u > 1.6 && u < 2.6 ? Math.sin(u * 90) * 6 : 0;
-  glowAt(c, 600, 1060, 520, '255,180,110', warmth * .45);
-  person(c, 'boy', 470, 2010, 2.7, { solid: 1, dir: 1, armN: [62, 120, -28], armF: [70, 120, -20], up: 0, smile: .2 + .8 * ss(seg(u, 3.6, 4.6)), blush: ss(seg(u, 4.2, 5.4)), wind: .3, t: u }, 23);
-  c.save(); c.globalCompositeOperation = 'soft-light'; glowAt(c, 600, 1000, 420, '255,170,100', warmth * .8); c.restore();
-  const px = 660 + buzz, py = 1330;
-  phone(c, px, py, 240, 430, -.14, (cc, x, y, w, h) => { if (scr > 0) sunsetPhoto(cc, x, y, w, h, scr); }, warmth);
-  c.fillStyle = rgba(P.skinB, .95); for (const [ox, oy] of [[-120, 80], [120, 60], [118, 150]]) { c.beginPath(); c.ellipse(px + ox, py + oy, 38, 26, .3, 0, 7); c.fill(); }
-  if (u > 1.6 && u < 2.6) { c.strokeStyle = rgba('#F1E9DA', .8); c.lineWidth = 5; for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { c.beginPath(); c.arc(px, py, 250 + i * 30, s > 0 ? -.4 : Math.PI - .4, s > 0 ? .4 : Math.PI + .4); c.stroke(); } }
-  if (u < 1.7) { const f = ss(seg(u, 0, 1.6)); spark(c, lerp(980, px, f), lerp(-60, py - 120, f), 24 + f * 6, 'warm', 1); }
-  snow(c, u, 60, .7, 9);
-  cap(c, ['One photo.', 'One sunset.'], fadeIO(u, 4.6, 9.6), 330);
-}
-// 6. A tiny storybook world: she stands on the sunset side, he on the night side. One sky wraps around both.
-function globeWorld(c, u, R, cx, cy, rot, figs = 1, path = 0) {
-  c.save(); c.translate(cx, cy); c.rotate(rot);
-  const big = 1600; let g = c.createLinearGradient(0, -big, 0, big);
-  g.addColorStop(0, '#C9606A'); g.addColorStop(.34, '#F2A46A'); g.addColorStop(.47, '#F8D29A'); g.addColorStop(.53, '#6F8DB8'); g.addColorStop(.7, '#22365E'); g.addColorStop(1, '#0F1830');
-  c.fillStyle = g; c.fillRect(-big, -big, big * 2, big * 2);
-  sun(c, 330, -R - 190, 62); c.save(); c.rotate(Math.PI); stars(c, 0, 0, 0, u, 0); c.restore();
-  for (let i = 0; i < 40; i++) { const x = (hash(i * 3.3) - .5) * 1400, y = R * .6 + hash(i * 6.6) * 900; c.fillStyle = rgba('#F5F1E0', .5 + .4 * Math.sin(u * 2 + i)); c.beginPath(); c.arc(x, y, 1.6 + hash(i) * 2.4, 0, 7); c.fill(); }
-  star(c, 250, R + 330, 18 + 3 * Math.sin(u * 3), 1);
-  // the little planet: tea hills on top, harbour and sea underneath
-  c.save(); c.beginPath(); c.arc(0, 0, R, 0, 7); c.clip();
-  c.fillStyle = '#5E9A52'; c.fillRect(-R, -R, R * 2, R); c.fillStyle = '#20345A'; c.fillRect(-R, 0, R * 2, R);
-  for (let r = 0; r < 9 && R - 18 - r * 24 > 10; r++) { c.strokeStyle = rgba("#3C7138", .7); c.lineWidth = 12; c.beginPath(); c.arc(0, 0, R - 18 - r * 24, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); }
-  for (let i = 0; i < 7; i++) { const a = Math.PI * (.18 + i * .1), rr = R - 26; const hx = Math.cos(a) * rr, hy = Math.sin(a) * rr; c.save(); c.translate(hx, hy); c.rotate(a - Math.PI / 2); c.fillStyle = HOUSE[i % HOUSE.length]; c.fillRect(-16, -10, 32, 46); c.fillStyle = P.warm; c.fillRect(-6, 4, 10, 12); c.restore(); }
-  c.fillStyle = rgba('#F8D29A', .5); c.fillRect(-R, -6, R * 2, 12); c.restore();
-  c.strokeStyle = rgba(INK, .5); c.lineWidth = 5; c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke();
-  if (path > 0) { c.save(); c.setLineDash([4, 22]); c.lineCap = 'round'; c.lineWidth = 9; c.strokeStyle = rgba('#FFF1CC', .9); c.beginPath(); c.arc(0, 0, R + 160, -Math.PI / 2, -Math.PI / 2 + Math.PI * path); c.stroke(); c.restore(); if (path < 1) spark(c, Math.cos(-Math.PI / 2 + Math.PI * path) * (R + 160), Math.sin(-Math.PI / 2 + Math.PI * path) * (R + 160), 18, 'warm', 1); }
-  if (figs) {
-    const k = R / 520, upA = ss(seg(u, 1, 2.2));
-    person(c, 'girl', 0, -R + 4, k * 1.0, { dir: 1, up: upA, smile: 1, wind: .5, armN: [lerp(90, -40, upA), 120, lerp(95, -70, upA)] }, 41);
-    c.save(); c.rotate(Math.PI); person(c, 'boy', 0, -R + 4, k * 1.0, { dir: -1, up: upA, smile: 1, wind: .5, t: u, armN: [lerp(90, -40, upA), 120, lerp(95, -70, upA)] }, 23); c.restore();
-  }
-  c.restore();
-}
-function sGlobe(c, u) {
-  globeWorld(c, u, 300, 540, 1040, -.08 + .16 * ss(seg(u, 0, 11)), 1, ss(seg(u, 3.5, 8)));
-  cap(c, ['Two sides', 'of one sky.'], fadeIO(u, .6, 10.6), 300);
-}
-// 7. He answers: a photo of his first star. On the hills, she holds it to her heart.
-function sAnswer(c, u) {
-  if (u < 5.6) {
-    sWalk(c, 8 + u, { noBoy: true, starA: 1 });
-    const raise = ss(seg(u, .4, 1.6)) * (1 - ss(seg(u, 3, 3.8)));
-    const r = person(c, 'boy', 470, 1760, 1.05, { dir: 1, up: raise * .9 + .1, smile: 1, wind: 1, t: u, armN: [lerp(80, -45, raise) + 20 * ss(seg(u, 3, 3.8)), 120, lerp(70, -75, raise) - 20 * ss(seg(u, 3, 3.8))], armF: [100, 120, 110] }, 23);
-    const [hx, hy] = r.armN; phone(c, hx + 4, hy - 22, 40, 74, -.2 * raise, (cc, x, y, w, h) => { if (u > 2.1) starPhoto(cc, x, y, w, h, 1); else { cc.fillStyle = '#22365E'; cc.fillRect(x, y, w, h); } });
-    if (u > 2 && u < 2.35) { c.fillStyle = rgba('#FFFFFF', (1 - (u - 2) / .35) * .55); c.fillRect(0, 0, W, H); }
-    if (u > 4) { const f = ss(seg(u, 4, 5.5)); spark(c, lerp(hx, 900, f), lerp(hy - 40, -60, f), 20, 'cool', 1, 'star'); }
-    snow(c, 8 + u, 110, .85, 3);
-  } else {
-    const v = u - 5.6;
-    warmSky(c, 0, 1150, .85); stars(c, 0, 600, .6, u, 20, 4); teaHills(c, 1100, u, 2, .7);
-    const hold = ss(seg(v, 2.2, 3.2));
-    if (v < 1.2) { const f = ss(seg(v, 0, 1.1)); spark(c, lerp(980, 620, f), lerp(-40, 1180, f), 20, 'cool', 1, 'star'); }
-    const r = person(c, 'girl', 430, 1900, 1.9, { solid: 1, dir: 1, smile: .6 + .4 * hold, blush: hold, eyesShut: v > 3.2, up: 0, wind: .6, armN: [lerp(62, 75, hold), 120, lerp(-30, -120, hold)], armF: [lerp(70, 80, hold), 120, lerp(-20, -110, hold)] }, 41);
-    const hx = lerp(r.armN[0] + 10, 430 + 22 * 1.9, hold), hy = lerp(r.armN[1] - 30, 1900 - 220 * 1.9, hold);
-    phone(c, hx, hy, 90, 160, lerp(-.15, -.9, hold), (cc, x, y, w, h) => starPhoto(cc, x, y, w, h, ss(seg(v, .9, 1.6))), 1);
-    glowAt(c, hx, hy - 30, 240, '190,215,255', .35 * ss(seg(v, .9, 1.6)));
-    if (v > 3.4) for (let i = 0; i < 3; i++) { const f = ((v - 3.4) * .5 + i * .33) % 1; heart(c, hx + 30 + Math.sin(f * 6 + i) * 30, hy - 120 - f * 300, 14 + i * 3, '#E86A7A', .8 * (1 - f)); }
-  }
-  cap(c, ['He sent back', 'the first star.'], fadeIO(u, 6.2, 10.8), 330);
-}
-// 8. Closing: the little world turns; same sky; the series line.
-function sEnd(c, u) {
-  globeWorld(c, u + 11, 200, 540, 1000, .08 + u * .03, 1, 0);
-  for (let i = 0; i < 6; i++) { const a = u * .4 + i / 6 * Math.PI * 2; heart(c, 540 + Math.cos(a) * 330, 1000 + Math.sin(a) * 330, 10, i % 2 ? '#FFB36B' : '#BFD6FF', .7 * ss(seg(u, 1, 2.5))); }
-  cap(c, ['Same sky,', 'always.'], fadeIO(u, .6, 30), 330);
-  cap(c, ['A new love story,', 'every day.'], ss(seg(u, 3.2, 4)), 1580, 78);
 }
 
-const SCENES = [[0, 5, sHook], [5, 15, sOffice], [15, 25, sWalk], [25, 36, sGirl], [36, 46, sPhone], [46, 57, sGlobe], [57, 68, sAnswer], [68, 78, sEnd]];
-window.render = t => {
-  t = Math.min(t, window.DUR - 1e-4); TXT = [];
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(PAPER_IMG, 0, 0, W, H);
-  const [t0, t1, fn] = SCENES.find(s => t >= s[0] && t < s[1]), u = t - t0;
-  fn(ctx, u);
-  ctx.globalAlpha = .22; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(PAPER_IMG, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-  // page turn: paper mist in the last 0.6 s of a scene and the first 0.45 s of the next (not before the hook, not after the end)
-  let m = 0; if (t1 < window.DUR) m = Math.max(m, ss(seg(t, t1 - .6, t1))); if (t0 > 0) m = Math.max(m, 1 - ss(seg(t, t0, t0 + .45)));
-  if (t0 === 57 && Math.abs(u - 5.6) < .5) m = Math.max(m, 1 - ss(Math.abs(u - 5.6) / .5));
-  if (m > 0) { ctx.globalAlpha = m; ctx.drawImage(PAPER_IMG, 0, 0, W, H); ctx.globalAlpha = 1; }
-};
-window.TEXTS = t => { window.render(t); return TXT.slice(); };
-(async () => {
-  PAPER_IMG = new Image(); PAPER_IMG.src = 'paper.jpg'; await PAPER_IMG.decode();
-  await document.fonts.load('800 90px "Baloo Da 2"', 'He missed the sunset');
-  window.READY = true;
-})();
+// the sunset bank: a round teal tin with a sun painted on the lid (x,y centre of the tin's front; s = radius)
+function sunTin(c, x, y, s, open = 0, cards = 0) {
+  c.save(); c.translate(x, y);
+  c.fillStyle = '#2F8F8A'; c.fillRect(-s, -s * .45, s * 2, s * .9); c.beginPath(); c.ellipse(0, s * .45, s, s * .3, 0, 0, Math.PI); c.fill();
+  c.beginPath(); c.ellipse(0, -s * .45, s, s * .3, 0, 0, 7); c.fillStyle = '#1F6E6A'; c.fill();
+  for (let i = 0; i < Math.min(cards, 12); i++) { c.save(); c.translate((hash(i) - .5) * s * .9, -s * .5 - i * s * .035); c.rotate((hash(i * 3) - .5) * .6); c.fillStyle = '#FFFFFF'; c.fillRect(-s * .32, -s * .14, s * .64, s * .28); c.fillStyle = mixc('#F2A46A', '#D9706A', hash(i * 7)); c.fillRect(-s * .28, -s * .11, s * .56, s * .22); c.restore(); }
+  c.save(); c.translate(-s * open * .2, -s * .45 - s * open * .75); c.rotate(-open * .18); c.scale(1, 1 + open * .5);
+  c.beginPath(); c.ellipse(0, 0, s * 1.05, s * .32, 0, 0, 7); c.fillStyle = '#34A39C'; c.fill(); c.strokeStyle = 'rgba(20,60,58,.6)'; c.lineWidth = Math.max(1, s * .05); c.stroke();
+  c.fillStyle = '#FFC85A'; c.beginPath(); c.ellipse(0, 0, s * .26, s * .09, 0, 0, 7); c.fill();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; c.strokeStyle = '#FFC85A'; c.lineWidth = Math.max(1, s * .05); c.beginPath(); c.moveTo(Math.cos(a) * s * .34, Math.sin(a) * s * .12); c.lineTo(Math.cos(a) * s * .5, Math.sin(a) * s * .18); c.stroke(); }
+  c.restore(); c.restore();
+}
