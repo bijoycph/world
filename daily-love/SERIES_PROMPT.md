@@ -121,6 +121,7 @@ RULES THAT NEVER CHANGE
 | # | Date | Title | Place | Style | Theme |
 |---|---|---|---|---|---|
 | 1 | 2026-12-10 | 41 Sunsets (replaces the first cut, "The Same Sunset", made 2026-12-09) | a northern harbour city + green tea hills | soft watercolour storybook | (a) romance and distance, (e) gentle funny |
+| 2 | 2026-12-11 | One Whole Roll of Tape | his flat in the harbour city at night + her rainy verandah in the tea town | paper cut-out stop-motion | (e) gentle funny, (d) small kindnesses |
 
 ## Rule changes
 - 2026-12-09: the series owner allowed fonts under the SIL Open Font License 1.1 (OFL) for captions and titles (added to the COPYRIGHT section above).
