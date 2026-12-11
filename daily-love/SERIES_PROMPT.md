@@ -35,7 +35,7 @@ DAILY EPISODE RULES
 2. Every day, choose:
    - A DIFFERENT CITY OR PLACE (rotate through: a harbour city in the north, tea gardens on green hills, a busy capital, Paris, Venice, Kyoto, Santorini, snowy mountains, a long sea beach, Istanbul, London, New York, a village in the monsoon rain, a train journey, an airport goodbye, and new places you invent in the same spirit).
    - A DIFFERENT ANIMATION STYLE (rotate through: soft watercolour storybook, warm 3D animation, hand-drawn anime-inspired look, paper cut-out stop motion look, flat minimal vector, claymation look, dreamy pastel 2D, vintage film cartoon). All styles must be ORIGINAL. Never copy a studio's actual characters or copyrighted designs.
-   - A DIFFERENT SMALL STORY: one simple emotional beat per episode. Rotate the THEME as well as the story: (a) romance and distance, (b) helping each other through a hard day, (c) growing and succeeding together, step by step, (d) small kindnesses that save the day, (e) GENTLE FUNNY stories: sweet everyday comedy, a cooking disaster, a cat stealing the scene, a sneeze at the worst moment, a gift wrapped so badly it becomes perfect. Funny means warm, never mocking either of them. Love in this series is shown by support: they study together, encourage each other's dreams, share work, save together, and lift each other up when one of them fails. Use the STORY BANK below the prompt for ready-made story seeds, and invent new ones in the same spirit.
+   - A DIFFERENT SMALL STORY: one simple emotional beat per episode. Rotate the THEME as well as the story: (a) romance and distance, (b) helping each other through a hard day, (c) growing and succeeding together, step by step, (d) small kindnesses that save the day, (e) GENTLE FUNNY stories: sweet everyday comedy, a cooking disaster, a cat stealing the scene, a sneeze at the worst moment, a gift wrapped so badly it becomes perfect. Funny means warm, never mocking either of them. (f) HELPING EACH OTHER SUCCEED: one of them is stuck or failing at something real (an exam, a job, a small business, a skill), and the other helps in a specific, clever, hands-on way until they win. Show the work, not only the result. (g) LOYALTY TEST, as a split-screen contrast: one half shows a side couple where one partner betrays the other (walks away when things get hard), the other half shows the Boy and the Girl in the same situation staying loyal. Alternate who is hurt: in one episode a girl is betrayed and the Boy stays loyal to the Girl; in the next a boy is betrayed and the Girl stays loyal to the Boy. Rules for (g): the betrayal happens ONLY in the side couple; the Boy and the Girl never betray each other. The side couple are plain generic figures without the series colours, never named, and never based on a real person. Show betrayal gently and without cruelty or explicit detail: someone walks out, a phone is left face down, a seat stays empty. Small labels name each half (for example HE LEFT / HE STAYED), and the story must still be clear with the sound off. Love in this series is shown by support: they study together, encourage each other's dreams, share work, save together, and lift each other up when one of them fails. Use the STORY BANK below the prompt for ready-made story seeds, and invent new ones in the same spirit.
 3. Episode length: 60 to 90 seconds, vertical 9:16 (1080x1920) for Shorts/Reels/TikTok (locked rule 5). A 16:9 copy is an optional extra, never a replacement.
 
 STORY STRUCTURE (every episode)
@@ -117,13 +117,39 @@ RULES THAT NEVER CHANGE
 27. **The Worst Wrapped Gift** — He wraps her gift with half a roll of tape and three layers of paper. It takes her four minutes to open. Inside: a tiny note. "Worth it."
 28. **Sneeze at the Wrong Moment** — A serious, romantic moment under the stars. He prepares the perfect words. A huge sneeze destroys everything. She laughs until she cries, then says the perfect words herself.
 
+### Story Bank 2 (added 2026-12-11)
+
+#### (f) Helping each other succeed
+29. **The Practice Interviewer**: She keeps failing job interviews. Every night on a video call he plays a strict interviewer in a paper tie, with question cards. Thirty nights later she walks in calm and gets the job.
+30. **Two Lamps, Two Exams**: They are preparing for different exams in two cities. Every evening at nine they switch on their desk lamps on a call and study in silence together. Both pass.
+31. **The First Ten Customers**: Her tiny home bakery has no customers. He cannot be there, so he hand-draws ten invitation cards and the dove delivers them, one door at a time. Ten people come.
+32. **The Driving Test Map**: He has failed his driving test twice. She draws the whole test route as a map with every tricky turn marked and a small joke at each one. Third try: pass.
+33. **The Napkin Plan**: He sketches a repair-shop idea on a napkin and throws it away. She smooths it out, turns it into a real plan with numbers, and sends it back. A year later the napkin is framed on the shop wall.
+34. **The Drawing on the Wall**: She is too shy to show her art. He frames one small drawing for the wall of the café where he works; a stranger asks to buy it. Her first sale.
+35. **The Missing Formula**: He is stuck on one maths problem before a big exam. She cannot solve it either, so each night they try one new way together, and on the last night she finds the trick.
+36. **The Morning Run**: She wants to run her first 5 km and keeps quitting at 2 km. He runs the same distance at the same time in his city on a call, counting her in. Race day: she finishes.
+
+#### (g) Loyalty test (split-screen contrast)
+Girl betrayed, the Boy stays loyal:
+37. **When She Got Sick**: Top: a sick girl watches her partner leave for a party. Bottom: the Girl is sick and the Boy stays up all night on a call, reading her a story until she sleeps. Labels: HE LEFT / HE STAYED.
+38. **When She Failed**: Top: a girl fails an exam and her partner shrugs and walks away. Bottom: the Girl fails and the Boy sends a plan for the retake with the first page already done.
+39. **When Someone Richer Came Along**: Top: a flashy stranger with a big car, and a partner who gets in. Bottom: the same flashy stranger, and the Boy who keeps walking to the Girl's window.
+40. **When She Had Nothing**: Top: money runs out and her partner leaves. Bottom: money runs out and the Boy splits his last meal in half over a call.
+Boy betrayed, the Girl stays loyal:
+41. **When He Lost His Job**: Top: a boy loses his job and his partner packs a bag. Bottom: the Boy loses his job and the Girl prints twenty copies of his new CV.
+42. **When He Was Far Away**: Top: a boy far from home watches his messages go unanswered. Bottom: the Girl writes one line every day and the dove carries the stack.
+43. **When His Dream Took Years**: Top: a partner gives up waiting for a boy's dream. Bottom: the Girl marks every year on a calendar and is first in line when it opens.
+44. **When He Was Laughed At**: Top: a boy trips on stage and his partner laughs along with the crowd. Bottom: the Boy trips and the Girl claps the loudest.
+
 ## Episode log
 | # | Date | Title | Place | Style | Theme |
 |---|---|---|---|---|---|
 | 1 | 2026-12-10 | 41 Sunsets (replaces the first cut, "The Same Sunset", made 2026-12-09) | a northern harbour city + green tea hills | soft watercolour storybook | (a) romance and distance, (e) gentle funny |
 | 2 | 2026-12-11 | One Whole Roll of Tape | his flat in the harbour city at night + her rainy verandah in the tea town | paper cut-out stop-motion | (e) gentle funny, (d) small kindnesses |
 | 3 | 2026-12-11 | After the Fight | his bedroom + her bedroom at night, split screen | dark minimal split screen (spotlight, line art) | (c) growing together |
+| 4 | 2026-12-11 | The Practice Interviewer | his room + her room on a video call, a waiting room, an interview panel | pencil sketch on notebook paper | (f) helping each other succeed |
 
 ## Rule changes
 - 2026-12-09: the series owner allowed fonts under the SIL Open Font License 1.1 (OFL) for captions and titles (added to the COPYRIGHT section above).
 - 2026-12-10: the channel owner locked five rules: channel name Postal Doves (@postaldoves), the dove signature in every episode, privacy, copyright with an asset log, and the vertical format with the closing line. Fonts under SIL OFL 1.1 stay allowed for captions and titles (rule 4 covers animation, characters, music and sound effects; it does not mention fonts).
+- 2026-12-11: the channel owner asked for more varied stories. Added themes (f) helping each other succeed and (g) loyalty test as a split-screen contrast, with Story Bank 2 (seeds 29 to 44). The owner chose that betrayal only ever happens in a side couple; the Boy and the Girl never betray each other.
