@@ -47,45 +47,39 @@ const CARD_ARM = [60, 60];   // holds a card out beside the face; the card is dr
 function s1(c, u) {
   notebook(c);
   skLine(c, [[96, 1380], [1080, 1380]], 3, GRAPH, false, 1.5, 801);
-  shape(c, box(640, 560, 300, 820), '#C9B48F', 802); shape(c, box(700, 640, 180, 70), '#FFFDF6', 803); hand(c, 'Interviews', 790, 676, 44, INK3);
+  shape(c, box(640, 560, 300, 820), '#C9B48F', 802); shape(c, box(700, 640, 180, 70), '#FFFDF6', 803); scrib(c, 720, 668, 140, 2, 18, 804, INK3);
   skLine(c, [[760, 1000], [800, 1000]], 5, GRAPH, false, 1, 804);
   shape(c, box(200, 1180, 380, 40, 10), '#9C6B45', 805); skLine(c, [[220, 1220], [220, 1380]], 4, GRAPH, false, 1, 806); skLine(c, [[560, 1220], [560, 1380]], 4, GRAPH, false, 1, 807);
   const slump = ss(seg(u, 1.2, 2.2));
   const r = sketchPerson(c, 'girl', 360, 1185, 1.5, { dir: 1, arm: [50, 70 - slump * 30], mouth: u < 1.2 ? 'flat' : 'frown', brow: u < 1.2 ? null : 'sad', look: 'down', bob: -slump * 8 }, 31);
-  const [hx, hy] = r.hand; qcard(c, hx + 150, hy - 120, 400, 300, ['Dear applicant,', ' ', ' '], 50, -.06);
-  stamp(c, 'NOT SELECTED', hx + 155, hy - 70, 58, -.16, ss(seg(u, .9, 1.2)), 'rej');
+  const [hx, hy] = r.hand; lcard(c, hx + 150, hy - 120, 400, 300, -.06, 4, 310);
+  markStamp(c, 'x', hx + 230, hy - 80, 130, -.16, ss(seg(u, .9, 1.2)));
   for (let i = 0; i < 7; i++) skLine(c, i === 6 ? [[150, 520], [330, 450]] : [[160 + i * 30, 430], [160 + i * 30, 540]], 5, '#C2403A', false, 1.2, 820 + i);
-  hand(c, 'interviews', 240, 600, 46, '#C2403A');
-  cap(c, ['Interview seven.', 'Rejected again.'], fadeIO(u, .2, 5.9), 150, 92);
 }
 // 2. So he became her interviewer: a paper tie, a question card, a stern face.
 function s2(c, u) {
   notebook(c);
   const tie = u > .8, score = u > 7.2;
   callFrame(c, BIG, c => { const r = him(c, { tie, arm: u < 1.2 ? [20, 60] : CARD_ARM, mouth: score ? 'flat' : 'flat', brow: score ? 'sad' : null });
-    if (u > 1.2 && !score) qcard(c, 790, 560, 350, 250, ['Tell me', 'about you.'], 72, .05, 'q1');
-    if (score) scoreCard(c, 790, 560, 3); }, 'HIM', 901);
-  callFrame(c, SMALL, c => her(c, { wide: u > 1.6, sweat: u > 2, mouth: u > 1.6 ? 'wobble' : 'smile', brow: u > 1.6 ? 'sad' : null, arm: [10, 20] }), 'HER', 902);
-  callUI(c); hand(c, 'Day 1', 985, 372, 60, '#C2403A', 'right');
-  if (u > .8 && u < 1.3) { c.save(); c.globalAlpha = 1 - seg(u, .8, 1.3); hand(c, 'pop!', 600, 700, 60, '#C2403A'); c.restore(); }
-  cap(c, ['So he became', 'her interviewer.'], fadeIO(u, 1.2, 6.6), 150, 92);
-  cap(c, ['Every single night.'], fadeIO(u, 7.6, 13.6), 150, 92);
+    if (u > 1.2 && !score) qmark(c, 790, 560, 350, 250, .05);
+    if (score) scoreCard(c, 790, 560, 3); }, null, 901);
+  callFrame(c, SMALL, c => her(c, { wide: u > 1.6, sweat: u > 2, mouth: u > 1.6 ? 'wobble' : 'smile', brow: u > 1.6 ? 'sad' : null, arm: [10, 20] }), null, 902);
+  callUI(c); dayMark(c, 1);
+  if (u > .8 && u < 1.3) { c.save(); c.globalAlpha = 1 - seg(u, .8, 1.3);  c.restore(); }
 }
 // 3. Montage: day 5 to day 30. The questions change, his scores go up, she gets calmer.
 const DAYS = [[5, ['Why', 'this job?'], 4], [11, ['Your biggest', 'weakness?'], 6], [18, ['Where in', 'five years?'], 7], [24, ['Why should', 'we pick you?'], 8], [30, ['Any questions', 'for us?'], 9]];
 function callPage(c, i, v) {
   const [day, q, sc] = DAYS[i], conf = i / 4, scored = v > 1.5;
   notebook(c);
-  callFrame(c, BIG, c => { him(c, { tie: 1, arm: CARD_ARM, mouth: scored && conf > .6 ? 'smile' : 'flat' }); if (!scored) qcard(c, 790, 560, 350, 250, q, 64, .05); else scoreCard(c, 790, 560, sc); }, 'HIM', 901);
-  callFrame(c, SMALL, c => her(c, { mouth: conf < .3 ? 'wobble' : conf < .7 ? 'talk' : (scored ? 'laugh' : 'talk'), sweat: conf < .3, wide: conf < .3, arm: conf > .5 ? [70, 60] : [10, 20] }), 'HER', 902);
-  callUI(c); hand(c, 'Day ' + day, 985, 372, 60, '#C2403A', 'right');
+  callFrame(c, BIG, c => { him(c, { tie: 1, arm: CARD_ARM, mouth: scored && conf > .6 ? 'smile' : 'flat' }); if (!scored) qmark(c, 790, 560, 350, 250, .05); else scoreCard(c, 790, 560, sc); }, null, 901);
+  callFrame(c, SMALL, c => her(c, { mouth: conf < .3 ? 'wobble' : conf < .7 ? 'talk' : (scored ? 'laugh' : 'talk'), sweat: conf < .3, wide: conf < .3, arm: conf > .5 ? [70, 60] : [10, 20] }), null, 902);
+  callUI(c); dayMark(c, day);
 }
 function s3(c, u) {
   const L = 2.8, i = Math.min(4, Math.floor(u / L)), v = u - i * L;
   callPage(c, i, v);
   if (i > 0 && v < .35) { const p = ss(v / .35); c.save(); c.beginPath(); c.rect(W * p, 0, W, H); c.clip(); callPage(c, i - 1, L); c.restore(); c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(W * p - 10, 0, 10, H); }
-  cap(c, ['Day by day,', 'she got better.'], fadeIO(u, .4, 6.6), 150, 92);
-  cap(c, ['Thirty nights.'], fadeIO(u, 8.6, 13.7), 150, 92);
 }
 // 4. TURNING POINT: interview day; she is shaking; the Postal Dove brings his final score.
 function waitingRoom(c, open) {
@@ -96,7 +90,7 @@ function waitingRoom(c, open) {
   if (open < 1) { skLine(c, [[300, 520], [300, 900]], 3, GRAPH, false, 1, 840); skLine(c, [[140, 710], [460, 710]], 3, GRAPH, false, 1, 841); }
   else { shape(c, [[460, 520], [520, 500], [520, 920], [460, 900]], '#E8EEF2', 842); }
   skLine(c, [[120, 912], [480, 912]], 6, GRAPH, false, 1, 843);
-  shape(c, box(700, 600, 280, 800), '#C9B48F', 844); shape(c, box(745, 680, 190, 70), '#FFFDF6', 845); hand(c, 'Interview', 840, 716, 44, INK3);
+  shape(c, box(700, 600, 280, 800), '#C9B48F', 844); shape(c, box(745, 680, 190, 70), '#FFFDF6', 845); scrib(c, 765, 708, 150, 2, 18, 846, INK3);
   shape(c, circ(840, 470, 60), '#FFFDF6', 846); skLine(c, [[840, 470], [840, 428]], 4, GRAPH); skLine(c, [[840, 470], [870, 482]], 4, GRAPH);
   for (const cx of [330, 560]) { shape(c, box(cx - 90, 1250, 180, 30, 8), '#9C6B45', 850 + cx); skLine(c, [[cx - 80, 1280], [cx - 80, 1400]], 4); skLine(c, [[cx + 80, 1280], [cx + 80, 1400]], 4); }
 }
@@ -109,12 +103,10 @@ function s4(c, u) {
     if (!gotCard) shape(c, box(r.hand[0] - 60, r.hand[1] - 20, 120, 80, 6), '#5A8FD8', 860);
   } else { const x = lerp(560, 760, stand); sketchPerson(c, 'girl', x, 1400, 1.5, { dir: 1, sit: false, walk: u * 8, arm: [10, 10], mouth: 'smile' }, 31); }
   if (u > 3.6 && u < 5.0) { const f = ss(seg(u, 3.6, 5.0)); dove(c, lerp(-120, 300, f), lerp(420, 867, f), 60, u * 14, 1, 'letter'); }
-  else if (u >= 5.0 && u < 6.4) { dove(c, 300, 867, 60, 0, 1, 'letter', true); if (u < 5.4) hand(c, 'tap tap', 380, 800, 48, GRAPH); }
+  else if (u >= 5.0 && u < 6.4) { dove(c, 300, 867, 60, 0, 1, 'letter', true); }
   else if (u >= 6.4 && stand < 1) dove(c, 300, 867, 60, 0, 1, null, true);
-  cap(c, ['Interview day.'], fadeIO(u, .3, 3.7), 150, 92);
   if (gotCard) { const a = fadeIO(u, 6.5, 12.0, .3); c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(244,239,225,.55)'; c.fillRect(0, 0, W, H); c.restore();
-    if (a > 0) { c.save(); c.globalAlpha = a; c.translate(540, 820); c.rotate(-.05); c.fillStyle = '#FFFDF6'; c.fillRect(-250, -230, 500, 460); skLine(c, box(-250, -230, 500, 460), 4, GRAPH, true, 1.4, 870); hand(c, '10', 0, -40, 260, '#C2403A'); hand(c, "You've got this.", 0, 150, 66, INK3); c.restore(); if (a >= 1) TXT.push({ id: 'ten', text: "10 You've got this.", x0: 290, y0: 590, x1: 790, y1: 1050 }); } }
-  cap(c, ['Then the dove', 'brought his score.'], fadeIO(u, 6.6, 12.0), 150, 92);
+    if (a > 0) { c.save(); c.globalAlpha = a; c.translate(540, 820); c.rotate(-.05); c.fillStyle = '#FFFDF6'; c.fillRect(-250, -230, 500, 460); skLine(c, box(-250, -230, 500, 460), 4, GRAPH, true, 1.4, 870); hand(c, '10', 0, -40, 260, '#C2403A'); c.restore(); heart(c, 540, 975, 70, '#E86A7A', a); } }
 }
 // 5. This time she is ready. The panel nods. HIRED.
 function s5(c, u) {
@@ -129,24 +121,32 @@ function s5(c, u) {
   sketchPerson(c, 'girl', 310, 1305, 1.5, { dir: 1, arm: [70 + Math.sin(u * 4) * 15, 50], mouth: u < 7 ? 'talk' : 'laugh', blush: u > 7 ? 1 : 0 }, 31);
   if (u > .8 && u < 7) { shape(c, box(320, 640, 330, 200, 60), '#FFFDF6', 890); shape(c, [[380, 836], [360, 900], [430, 838]], '#FFFDF6', 891, 2); const ic = Math.floor(u / 1.6) % 3;
     if (ic === 0) { shape(c, circ(485, 720, 40), '#F2B544', 892); skLine(c, [[470, 765], [500, 765]], 5); } else if (ic === 1) { skLine(c, [[400, 800], [460, 760], [510, 780], [580, 690]], 6, '#4F8A44'); skLine(c, [[555, 690], [580, 690], [580, 715]], 6, '#4F8A44'); } else heart(c, 485, 730, 44, '#E86A7A', 1); }
-  stamp(c, 'HIRED', 540, 560, 170, -.12, ss(seg(u, 7.2, 7.5)), 'hired');
-  cap(c, ['This time,', 'she was ready.'], fadeIO(u, .4, 6.4), 150, 92);
+  markStamp(c, 'v', 540, 560, 300, -.12, ss(seg(u, 7.2, 7.5)));
 }
 // 6. The call after. Her turn to wear the paper tie: next month she interviews him.
 function s6(c, u) {
   notebook(c); const twist = u > 6.2;
   callFrame(c, BIG, c => { const r = her(c, { arm: twist ? CARD_ARM : [150, -20], mouth: twist ? 'smile' : 'laugh', blush: 1, tie: twist, brow: null });
-    if (!twist) { const [hx, hy] = r.hand; qcard(c, hx + 60, hy - 150, 340, 240, ['Offer letter', ' '], 52, .08); stamp(c, 'HIRED', hx + 66, hy - 100, 64, -.1, 1); }
-    else qcard(c, 790, 560, 350, 250, ['Your turn.'], 84, .05, 'turn'); }, 'HER', 903);
-  callFrame(c, SMALL, c => him(c, { arm: twist ? [20, 40] : [160, 10], back: twist ? null : [-160, -10], mouth: twist ? 'o' : 'laugh', wide: twist, sweat: twist, tie: !twist ? 0 : 0 }), 'HIM', 904);
+    if (!twist) { const [hx, hy] = r.hand; lcard(c, hx + 60, hy - 150, 340, 240, .08, 3, 320); markStamp(c, 'v', hx + 150, hy - 110, 110, -.1, 1); }
+    else qmark(c, 790, 560, 350, 250, .05); }, null, 903);
+  callFrame(c, SMALL, c => him(c, { arm: twist ? [20, 40] : [160, 10], back: twist ? null : [-160, -10], mouth: twist ? 'o' : 'laugh', wide: twist, sweat: twist, tie: !twist ? 0 : 0 }), null, 904);
   callUI(c);
   if (!twist) for (let i = 0; i < 26; i++) { const f = ((u * .35 + hash(i)) % 1), x = 100 + hash(i * 3) * 880, y = 300 + f * 1200; c.save(); c.translate(x, y); c.rotate(u * 3 + i); c.fillStyle = PAPERS_SK[i % 4]; c.fillRect(-12, -7, 24, 14); c.restore(); }
   if (twist && u < 11) hand(c, '!', 900, 1150, 110, '#C2403A');
-  cap(c, ['Thirty nights', 'were worth it.'], fadeIO(u, .4, 6.0), 150, 92);
-  cap(c, ['Next month,', "she's the interviewer."], fadeIO(u, 6.6, 12.2), 150, 88);
   if (u > 12.2) { const f = ss(seg(u, 12.2, 13.4)); dove(c, lerp(1200, 975, f), lerp(120, 300 - 45, f), 56, f < 1 ? u * 14 : 0, -1, null, f >= 1); if (f >= 1) { c.save(); c.translate(905, 250); c.rotate(-.1); c.fillStyle = '#FFFDF6'; c.fillRect(-26, -22, 52, 44); hand(c, '10', 0, 2, 40, '#C2403A'); c.restore(); } }
-  cap(c, ['A new love story,', 'every day.'], ss(seg(u, 12.8, 13.4)), 150, 88);
 }
+
+// ---------- no-text helpers: the story is told with pictures, numbers and symbols only ----------
+function scrib(c, x, y, w, n, gap, seed, col = GRAPH, lw = 2.4) { for (let r = 0; r < n; r++) { const L = w * (r === n - 1 ? .6 : 1), p = []; for (let i = 0; i <= 12; i++) p.push([x + L * i / 12, y + r * gap + Math.sin(i * 1.7 + r * 2 + seed) * gap * .12]); skLine(c, p, lw, col, false, .8, seed + r * 9); } }
+function lcard(c, x, y, w, h, rot, n, seed = 300) { c.save(); c.translate(x, y); c.rotate(rot); c.shadowColor = 'rgba(0,0,0,.18)'; c.shadowBlur = 14; c.shadowOffsetY = 6; c.fillStyle = '#FFFDF6'; c.fillRect(-w / 2, -h / 2, w, h); c.shadowColor = 'transparent';
+  skLine(c, box(-w / 2, -h / 2, w, h), 2.2, GRAPH, true, 1.2, seed); scrib(c, -w / 2 + w * .1, -h / 2 + h * .2, w * .8, n, h * .6 / Math.max(1, n), seed + 5, '#1F2A55'); c.restore(); }
+function qmark(c, x, y, w, h, rot, a = 1) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(rot); c.shadowColor = 'rgba(0,0,0,.18)'; c.shadowBlur = 14; c.shadowOffsetY = 6; c.fillStyle = '#FFFDF6'; c.fillRect(-w / 2, -h / 2, w, h); c.shadowColor = 'transparent';
+  skLine(c, box(-w / 2, -h / 2, w, h), 2.2, GRAPH, true, 1.2, 77); hand(c, '?', 0, 8, h * .8, '#1F2A55'); c.restore(); }
+function markStamp(c, kind, x, y, size, rot, p) { if (p <= 0) return; const s = 1 + (1 - Math.min(1, p * 3)) * .8, a = Math.min(1, p * 3), r = size / 2;
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = a * .9; c.strokeStyle = '#C2403A'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = size * .09; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+  c.lineWidth = size * .14; c.beginPath(); if (kind === 'x') { c.moveTo(-r * .45, -r * .45); c.lineTo(r * .45, r * .45); c.moveTo(r * .45, -r * .45); c.lineTo(-r * .45, r * .45); } else { c.moveTo(-r * .5, 0); c.lineTo(-r * .12, r * .4); c.lineTo(r * .55, -r * .4); } c.stroke(); c.restore(); }
+function dayMark(c, day) { const x = 985, y = 372; hand(c, String(day), x, y, 60, '#C2403A', 'right'); c.save(); c.fillStyle = '#F2B544'; c.beginPath(); c.arc(x - 92, y, 22, 0, Math.PI * 2); c.fill(); c.fillStyle = '#E8E4D6'; c.beginPath(); c.arc(x - 82, y - 8, 19, 0, Math.PI * 2); c.fill(); c.restore(); }
+
 const PAPERS_SK = ['#E86A7A', '#5A8FD8', '#F2B544', '#7BC47F'];
 
 const SCENES = [[0, 6, s1], [6, 20, s2], [20, 34, s3], [34, 50, s4], [50, 64, s5], [64, 82, s6]];
